@@ -1,0 +1,19 @@
+
+USE [LmsTrainingLab];
+GO
+
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+
+-- Task 7.1 - AFTER OPTIMIZATION
+
+SELECT
+    Id,
+    Email
+FROM [LmsTrainingLab].[identity].[Users]
+WHERE CreatedAtUtc >= '20260301'
+  AND CreatedAtUtc <  '20260401';
+
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO

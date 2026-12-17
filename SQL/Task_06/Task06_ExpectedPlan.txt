@@ -1,0 +1,16 @@
+Expected Execution Plan
+1. Clustered Index Scan أو Index Scan
+   
+   قراءة فواتير finance.Invoices والبحث عن الفواتير المتأخرة وغير المسددة بالكامل.
+2. Compute Scalar
+   
+   حساب Remaining وUrgency.
+3. Sort
+   
+   ترتيب الفواتير تنازليًا حسب Remaining.
+4. Top
+   
+   الاحتفاظ بأعلى 15 نتيجة.
+5. Join
+   
+   ربط الفواتير بملفات الطلاب للحصول على StudentNumber. أتوقع أن يكون Nested Loops أو Hash Match حسب حجم البيانات والفهارس
