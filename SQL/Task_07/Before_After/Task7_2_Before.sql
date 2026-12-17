@@ -1,0 +1,23 @@
+
+USE [LmsTrainingLab];
+GO
+
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+
+-- Task 7.2 BEFORE
+
+SELECT
+    Id,
+    InvoiceId,
+    Amount
+FROM [finance].[Payments]
+WHERE DATEDIFF(
+    DAY,
+    PaidAtUtc,
+    SYSUTCDATETIME()
+) <= 30;
+
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO

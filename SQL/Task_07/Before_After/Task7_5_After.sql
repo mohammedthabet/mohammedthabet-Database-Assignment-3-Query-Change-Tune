@@ -1,0 +1,19 @@
+
+USE [LmsTrainingLab];
+GO
+
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+
+-- Task 7.5 AFTER OPTIMIZATION
+
+SELECT
+    Id,
+    TotalAmount,
+    PaidAmount
+FROM [finance].[Invoices]
+WHERE InvoiceNumber = 'LAB-INV-2026-000001';
+
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
